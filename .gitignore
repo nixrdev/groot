@@ -32,4 +32,4 @@ go.work.sum
 # .idea/
 # .vscode/
 
-/build_docs/
+/docs/
