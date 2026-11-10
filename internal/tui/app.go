@@ -290,7 +290,8 @@ func (m *Model) refreshChat(stick bool) {
 	}
 }
 
-func (m Model) modalBodyMax() int { return max(m.height-4, 3) }
+// modalBodyMax leaves room for the frame border and the blank margin.
+func (m Model) modalBodyMax() int { return max(m.height-6, 3) }
 
 func (m Model) started() bool { return len(m.messages) > 0 }
 

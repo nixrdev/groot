@@ -56,13 +56,13 @@ func (m Model) branchText() string {
 }
 
 func (m Model) statusLine() string {
-	sep := faintStyle.Render("  ·  ")
+	sep := faintStyle.Render(" · ")
 	left := faintStyle.Render("●") + " " + mutedStyle.Render("idle") +
-		sep + mutedStyle.Render(m.provider+" · "+m.modelName()) +
+		sep + mutedStyle.Render(m.provider) + sep + mutedStyle.Render(m.modelName()) +
 		sep + mutedStyle.Render("ctx —") +
 		sep + mutedStyle.Render(fmt.Sprintf("step 0/%d", m.cfg.Agent.MaxSteps))
 
-	right := faintStyle.Render("ctrl+p commands  ·  ? shortcuts")
+	right := faintStyle.Render("ctrl+p commands · ? shortcuts")
 	if m.quitArmed {
 		right = warnStyle.Render("press ctrl+c again to exit")
 	}
@@ -130,7 +130,7 @@ func (m Model) modelName() string {
 	if m.cfg.Model.Model != "" {
 		return m.cfg.Model.Model
 	}
-	return "no model set"
+	return "no model"
 }
 
 func (m Model) keyEnv(provider string) string {

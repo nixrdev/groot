@@ -20,9 +20,17 @@ type modal interface {
 
 func send(msg tea.Msg) tea.Cmd { return func() tea.Msg { return msg } }
 
+// renderModal surrounds the frame with one blank cell on every side so the
+// dimmed screen behind it never touches the border.
 func (m Model) renderModal(md modal) string {
 	outerW := min(md.width(m.width), m.width-4)
-	return frameModal(md.title(), md.hints(), md.body(outerW-4, m.modalBodyMax()), outerW, m.height-2)
+	framed := frameModal(md.title(), md.hints(), md.body(outerW-4, m.modalBodyMax()), outerW, m.height-2)
+	blank := strings.Repeat(" ", outerW+2)
+	lines := []string{blank}
+	for _, ln := range splitLines(framed) {
+		lines = append(lines, " "+ln+" ")
+	}
+	return strings.Join(append(lines, blank), "\n")
 }
 
 // frameModal draws a rounded box with the title set into the top border and

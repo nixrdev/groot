@@ -19,14 +19,20 @@ func (m Model) welcomeView(width, height int) string {
 		faintStyle.Render("ctrl+p commands  ·  ctrl+g changes  ·  ? shortcuts"),
 	}
 	visible := []bool{true, true, true, true, true}
+	// Joining the blocks as separate parts pads every line to the same width,
+	// so Place centers the group while its contents stay left-aligned.
 	render := func() string {
-		var shown []string
+		var parts []string
 		for i, b := range blocks {
-			if visible[i] {
-				shown = append(shown, b)
+			if !visible[i] {
+				continue
 			}
+			if len(parts) > 0 {
+				parts = append(parts, "")
+			}
+			parts = append(parts, b)
 		}
-		return lipgloss.JoinVertical(lipgloss.Left, strings.Join(shown, "\n\n"))
+		return lipgloss.JoinVertical(lipgloss.Left, parts...)
 	}
 	out := render()
 	for _, drop := range []int{3, 4, 2, 1} {
